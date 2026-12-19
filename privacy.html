@@ -13,35 +13,35 @@
     <img src="icon.png" alt="Chess Shorts icon">
     <h1>Privacy Policy</h1>
   </header>
-  <p class="note">Last updated: September 28, 2026</p>
+  <p class="note">Last updated: December 19, 2026</p>
 
   <h2>What data the tool handles</h2>
   <p>The tool only handles data about the <strong>single TikTok account that
   authorized it</strong> — the creator's own account:</p>
   <ul>
-    <li>the OAuth access and refresh tokens issued by TikTok, used to publish;</li>
-    <li>the account's open ID and granted scopes;</li>
-    <li>the creator information returned by TikTok before each post (username,
-    nickname, available privacy levels), used to choose a privacy level that the
-    account allows;</li>
-    <li>the identifiers of the videos it published.</li>
+    <li>the OAuth access and refresh tokens issued by TikTok, used to
+    upload drafts;</li>
+    <li>the account's open ID and granted scopes, returned with the tokens and not
+    stored;</li>
+    <li>the upload identifier and processing status of each draft, used to check
+    that it arrived and not stored.</li>
   </ul>
   <p>It does not collect any data about other TikTok users.</p>
 
   <h2>Where it is stored</h2>
-  <p>Everything is stored on the creator's own server, at home. Tokens are kept in
-  a file readable only by the server account that runs the tool. Nothing is sent
-  to any third party other than TikTok itself. The captions are written by a
-  language model running on the creator's own hardware.</p>
+  <p>The tool runs on GitHub Actions. The refresh token is kept in GitHub's
+  encrypted repository secrets; access tokens are only used during a run and are
+  not stored. Rendered videos and run logs are kept by GitHub in the creator's
+  repository. Data is shared with no one other than TikTok and GitHub.</p>
 
   <h2>How long it is kept</h2>
-  <p>Tokens are kept until they expire or until access is revoked. Video files are
-  deleted from the server 30 days after publication.</p>
+  <p>The refresh token is replaced at each run and expires after the period set
+  by TikTok. Video files are deleted from GitHub after 7 days.</p>
 
   <h2>Revoking access and deleting data</h2>
   <p>Access can be revoked at any time from the TikTok app: <em>Settings and
-  privacy → Security → Manage app permissions</em>. The stored tokens then stop
-  working and are deleted from the server.</p>
+  privacy → Security → Manage app permissions</em>. The stored token then
+  stops working, and the creator deletes it from the repository secrets.</p>
 
   <h2>Contact</h2>
   <p>Questions can be raised on the

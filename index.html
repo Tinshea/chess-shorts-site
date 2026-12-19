@@ -14,33 +14,26 @@
     <h1>Chess Shorts Publisher</h1>
   </header>
 
-  <p><strong>Chess Shorts Publisher</strong> is a personal, self-hosted tool that
-  publishes original chess puzzle videos to the creator's own TikTok account,
-  once a day.</p>
+  <p><strong>Chess Shorts Publisher</strong> is a personal tool that prepares
+  original chess puzzle videos and sends them, once a day, to the creator's own
+  TikTok inbox as drafts. The creator reviews and posts them from the TikTok app.</p>
 
   <h2>How it works</h2>
   <ol class="steps">
-    <li><strong>Render.</strong> Every night, the creator's own software renders a
-    vertical video showing three chess puzzles of increasing difficulty. Pieces,
-    board and audio are all drawn and synthesized by the software itself; the
+    <li><strong>Connect.</strong> The creator connects their TikTok account with
+    TikTok Login Kit and grants permission to upload drafts.</li>
+    <li><strong>Render.</strong> Once a day, a scheduled job on GitHub Actions
+    renders a vertical video showing three chess puzzles of increasing difficulty.
+    Pieces, board and audio are drawn and synthesized by the software itself; the
     puzzles come from the open Lichess puzzle database (CC0).</li>
-    <li><strong>Caption.</strong> A caption is written for the video by a language
-    model running on the creator's own hardware.</li>
-    <li><strong>Connect.</strong> The creator connects their TikTok account once,
-    with TikTok Login Kit, and grants permission to post videos.</li>
-    <li><strong>Publish.</strong> Once a day, the video is posted to the creator's
-    account with TikTok's Content Posting API, using the privacy level allowed by
-    TikTok for the account.</li>
+    <li><strong>Upload as a draft.</strong> The video is sent to the creator's
+    TikTok inbox with the Content Posting API. Nothing is posted automatically.</li>
+    <li><strong>Review and post.</strong> The creator opens the draft in the TikTok
+    app, writes the caption, chooses the settings and posts it.</li>
   </ol>
 
-  <h2>Connect your TikTok account</h2>
-  <p>The tool runs on the creator's home server. This button starts the TikTok
-  authorization from that server.</p>
-  <a class="button" href="http://192.168.1.14:5678/webhook/tiktok-connect">Connect TikTok account</a>
-  <p class="note">Only reachable from the creator's home network.</p>
-
   <h2>Who can use it</h2>
-  <p>This tool is used by a single creator to publish to their own account. It
+  <p>This tool is used by a single creator to prepare videos for their own account. It
   does not offer accounts, does not collect data from other TikTok users, and
   does not read, like, comment on or follow other accounts.</p>
 
